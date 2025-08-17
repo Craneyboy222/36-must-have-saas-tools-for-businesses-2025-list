@@ -1,0 +1,15 @@
+{
+  "agent": {
+    "name": "EnterpriseAssistant",
+    "version": "1.0",
+    "capabilities": ["taskManagement", "teamCollaboration", "timeTracking"]
+  },
+  "api": {
+    "baseUrl": "https://api.enterprise-project-management.com",
+    "endpoints": {
+      "projects": "/api/projects",
+      "tasks": "/api/tasks",
+      "timeEntries": "/api/time-entries"
+    }
+  }
+}

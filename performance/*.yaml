@@ -1,0 +1,50 @@
+load_balancer:
+  type: application
+  listeners:
+    - port: 80
+      protocol: HTTP
+    - port: 443
+      protocol: HTTPS
+  health_check:
+    interval: 30
+    path: "/health"
+    timeout: 5
+    unhealthy_threshold: 2
+    healthy_threshold: 5
+
+cdn:
+  provider: aws
+  distribution:
+    origins:
+      - domain_name: example.com
+        origin_id: S3-origin
+    enabled: true
+    default_cache_behavior:
+      target_origin_id: S3-origin
+      viewer_protocol_policy: redirect-to-https
+      allowed_methods:
+        - GET
+        - HEAD
+      cached_methods:
+        - GET
+        - HEAD
+      compress: true
+      forwarded_values:
+        query_string: false
+        headers:
+          - "*"
+
+monitoring:
+  new_relic:
+    application_name: "EnterpriseApp"
+    license_key: "YOUR_NEW_RELIC_LICENSE_KEY"
+    logging:
+      level: info
+
+auto_scaling:
+  min_size: 2
+  max_size: 10
+  desired_capacity: 4
+  metrics:
+    - type: cpu_utilization
+      target_value: 70

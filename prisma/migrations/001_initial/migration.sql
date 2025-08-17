@@ -1,0 +1,39 @@
+/* Initial migration */
+CREATE TABLE Users (
+  UserID SERIAL PRIMARY KEY,
+  Name VARCHAR(100) NOT NULL,
+  Email VARCHAR(100) UNIQUE NOT NULL,
+  PasswordHash VARCHAR(256) NOT NULL
+);
+
+CREATE TABLE Projects (
+  ProjectID SERIAL PRIMARY KEY,
+  ProjectName VARCHAR(100) NOT NULL,
+  Description TEXT,
+  StartDate DATE,
+  EndDate DATE,
+  OwnerID INT NOT NULL,
+  FOREIGN KEY (OwnerID) REFERENCES Users(UserID)
+);
+
+CREATE TABLE Tasks (
+  TaskID SERIAL PRIMARY KEY,
+  TaskName VARCHAR(100) NOT NULL,
+  Description TEXT,
+  Status VARCHAR(50) NOT NULL,
+  Priority VARCHAR(50) NOT NULL,
+  ProjectID INT NOT NULL,
+  AssigneeID INT NOT NULL,
+  FOREIGN KEY (ProjectID) REFERENCES Projects(ProjectID),
+  FOREIGN KEY (AssigneeID) REFERENCES Users(UserID)
+);
+
+CREATE TABLE TimeEntries (
+  EntryID SERIAL PRIMARY KEY,
+  TaskID INT NOT NULL,
+  UserID INT NOT NULL,
+  TimeSpent DECIMAL(5,2) NOT NULL CHECK (TimeSpent >= 0),
+  Date DATE NOT NULL,
+  FOREIGN KEY (TaskID) REFERENCES Tasks(TaskID),
+  FOREIGN KEY (UserID) REFERENCES Users(UserID)
+);

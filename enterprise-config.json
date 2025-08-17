@@ -1,0 +1,12 @@
+{
+  "security": {
+    "authentication": "OAuth 2.0",
+    "encryption": "AES-256"
+  },
+  "compliance": {
+    "gdpr": true,
+    "hipaa": false
+  },
+  "monitoring": "New Relic",
+  "hosting": "AWS"
+}
